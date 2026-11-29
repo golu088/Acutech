@@ -1,0 +1,22 @@
+import { AxiosCore, vGlobalAPIPath } from "../../../Base/baseEndPoints";
+
+
+const ControllerPath = `/SYM/sym_locations`;
+const fullPathv1 = `${vGlobalAPIPath}/v1${ControllerPath}`
+
+// Added By Pradum On 29 Feb 2024
+export const GetAllLocationByOrgIDEP = async (user_id: number, org_id: number, installation_id: number, status: string | boolean) => {
+  try {
+    const res = await AxiosCore.get(`${fullPathv1}/GetAllLocationByOrgID?userId=${user_id}&org_id=${org_id}&installation_id=${installation_id}&status=${status}`);
+    try {
+      return { ...res };
+    } catch (eRes) {
+      return { ...res.data }
+    }
+
+  } catch (error) {
+    //  alert(error);
+    // return await ResponseDataAsync(error.response?.status, {}, error.response.data);
+    return error;
+  }
+};

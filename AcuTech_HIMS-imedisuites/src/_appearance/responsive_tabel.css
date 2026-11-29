@@ -1,0 +1,98 @@
+.list_table {
+  border: 1px solid #ccc;
+  border-collapse: collapse;
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  table-layout: fixed;
+}
+
+.center_column {
+  text-align: center;
+}
+
+.list_table caption {
+  font-size: 1.5em;
+  margin: 0.5em 0 0.75em;
+}
+
+.list_table tr {
+  /* background-color: #f8f8f8; Comment by Sandeep on 22 May 2024 */
+  border: 1px solid #ddd;
+  padding: 0.35em;
+}
+
+.list_table th,
+.list_table td {
+  padding: 0.625em;
+  text-align: left;
+}
+
+.list_table th {
+  font-size: 1em;
+  letter-spacing: 0.1em;
+  font-weight: bold;
+  /* text-transform: uppercase; */
+}
+
+@media screen and (max-width: 800px) {
+  .list_table {
+    border: 0;
+  }
+
+  .list_table caption {
+    font-size: 1.3em;
+  }
+
+  .list_table thead {
+    border: none;
+    clip: rect(0 0 0 0);
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    padding: 0;
+    position: absolute;
+    width: 1px;
+  }
+  .list_table tr {
+    border-bottom: 3px solid #ddd;
+    display: block;
+    margin-bottom: 0.625em;
+  }
+
+  .list_table td {
+    border-bottom: 1px solid #ddd;
+    display: block;
+    font-size: 0.8em;
+    text-align: right;
+    /* height: 37px !important; */
+  }
+
+  .list_table td::before {
+    /*
+      * aria-label has no advantage, it won't be read inside a table
+      content: attr(aria-label);
+      */
+    content: attr(data-label);
+    float: left;
+    font-weight: bold;
+    /* text-transform: uppercase; */
+  }
+
+  .list_table td:last-child {
+    /* border-bottom: 0; */
+    border-style: none;
+  }
+  .list_table tr td:last-child {
+
+    border-style: none;
+    border-color: transparent;
+  
+  }
+}
+
+/* general styling */
+body {
+  font-family: "Open Sans", sans-serif;
+  line-height: 1.25;
+}

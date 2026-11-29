@@ -1,0 +1,3 @@
+Dont bulid the project for test untill user ask to build.
+do not call  npm run -s build command without asking to user.
+do not call npm run  build command without asking from user

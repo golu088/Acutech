@@ -1,0 +1,22 @@
+import { AxiosCore, vGlobalAPIPath } from "../../../Base/baseEndPoints";
+
+
+const ControllerPath = `/SYM/sym_orgs`;
+const fullPathv1 = `${vGlobalAPIPath}/v1${ControllerPath}`
+
+// Added By Sandeep on 04 July 2024
+export const GetOrgLocationDetailsEP = async (status: boolean) => {
+    try {
+        const res = await AxiosCore.get(`${fullPathv1}/GetOrgLocationDetails?status=${status}`);
+        try {
+            return { ...res.data, data: res.data.data };
+        } catch (eRes) {
+            return { ...res.data }
+        }
+
+    } catch (error) {
+        //  alert(error);
+        // return await ResponseDataAsync(error.response?.status, {}, error.response.data);
+        return error;
+    }
+};

@@ -1,0 +1,80 @@
+{
+  "compilerOptions": {
+    "target": "es2022",
+    "lib": [
+      "dom",
+      "dom.iterable",
+      "esnext"
+    ],
+    "noImplicitAny": true,
+    "allowJs": true,
+    "skipLibCheck": true,
+    "strict": true,
+    "noEmit": true,
+    "esModuleInterop": true,
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "jsx": "react-jsx",
+    "incremental": true,
+    "plugins": [
+      {
+        "name": "next"
+      }
+    ],
+    "paths": {
+      "@acutech_lib/*": [
+        "./src/_components/Libraries/*"
+      ],
+      "@acutech_registry/*": [
+        "./src/_registry/*"
+      ],
+      "@acutech_utils/*": [
+        "./src/_utils/*"
+      ],
+      "@acutech_appearance/*": [
+        "./src/_appearance/*"
+      ],
+      "@acutech_WEP_FORMS/*": [
+        "./src/_webEndPoints/Forms/*"
+      ],
+      "@acutech_WEP_MASTER/*": [
+        "./src/_webEndPoints/Master/*"
+      ],
+      "@acutech_WEP_GLOBAL/*": [
+        "./src/_webEndPoints/Global/*"
+      ],
+      "@acutech_WEP/*": [
+        "./src/_webEndPoints/*"
+      ],
+      "@acutech_CONTAINTER/*": [
+        "./src/_components/_Area/_Containers/*"
+      ],
+      "@acutech_LAYOUTS/*": [
+        "./src/_components/_Layouts/*"
+      ],
+      "@acutech_modules/*": [
+        "./src/_components/_Area/_Modules/*"
+      ],
+      "@my_redux/*": [
+        "./src/_myRedux/*"
+      ],
+      "@acutech_hooks/*": [
+        "./src/_hooks/*"
+      ]
+    }
+  },
+  "include": [
+    "next-env.d.ts",
+    "**/*.ts",
+    "**/*.tsx",
+    ".next/types/**/*.ts",
+    ".next/dev/types/**/*.ts"
+  ],
+  "exclude": [
+    "node_modules",
+    "src/_components/Libraries/ckeditor5-custom",
+    "src/_components/Libraries/PhoneInputRF.tsx"
+  ]
+}

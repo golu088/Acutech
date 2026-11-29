@@ -1,0 +1,288 @@
+[
+        {
+            "job_profile_id": 20,
+            "job_profile_name": "EMR",
+            "job_profile_description": "Electronic Medical Record",
+            "job_profile_display": "Electronic Medical Record",
+            "display_in_menu": true,
+            "web_page_list": [
+                {
+                    "web_page_id": 23,
+                    "web_page_name": "Appointment List",
+                    "web_page_url": "/EMR/AppointmentList",
+                    "display_in_menu": true
+                },
+                {
+                    "web_page_id": 991,
+                    "web_page_name": "OPD Booking Details",
+                    "web_page_url": "/EMR/emr_opd_booking_details",
+                    "display_in_menu": true
+                },
+                {
+                    "web_page_id": 235,
+                    "web_page_name": "Patient Visit History",
+                    "web_page_url": "/EMR/emr_patient_visit_history",
+                    "display_in_menu": true
+                },
+                {
+                    "web_page_id": 2135,
+                    "web_page_name": "Patient Research Entry",
+                    "web_page_url": "/EMR/emr_patient_research_entry",
+                    "display_in_menu": true
+                },
+                {
+                    "web_page_id": 29,
+                    "web_page_name": "OT Request Form",
+                    "web_page_url": "/HCS/hcs_ot_booking_request_form",
+                    "display_in_menu": true
+                },
+                {
+                    "web_page_id": 30,
+                    "web_page_name": "OT Request List",
+                    "web_page_url": "/HCS/hcs_ot_booking_request_list",
+                    "display_in_menu": true
+                },
+                {
+                    "web_page_id": 90,
+                    "web_page_name": "Patient MRD Details",
+                    "web_page_url": "/EMR/emr_patient_mrd",
+                    "display_in_menu": true
+                },
+                {
+                    "web_page_id": 91,
+                    "web_page_name": "Patient Casualty",
+                    "web_page_url": "/EMR/emr_patient_casualty_form",
+                    "display_in_menu": true
+                },
+                {
+                    "web_page_id": 500,
+                    "web_page_name": "Progress Sheet",
+                    "web_page_url": "/EMR/Eprescription?ref=PRS",
+                    "display_in_menu": true
+                }
+            ]
+        },
+
+        {
+            "job_profile_id": 9,
+            "job_profile_name": "FDS",
+            "job_profile_description": "Frontdesk",
+            "job_profile_display": "FrontDesk",
+            "display_in_menu": true,
+            "web_page_list": [
+                {
+                    "web_page_id": 1,
+                    "web_page_name": "Patient Registration",
+                    "web_page_url": "/FDS/fds_patient_registration_form",
+                    "display_in_menu": true
+                },
+                {
+                    "web_page_id": 2,
+                    "web_page_name": "Patient Admission",
+                    "web_page_url": "/HCS/hcs_patient_admission_form",
+                    "display_in_menu": true
+                },
+                {
+                    "web_page_id": 42,
+                    "web_page_name": "Sponsor Details",
+                    "web_page_url": "/HCS/hcs_patient_sponsor_details",
+                    "display_in_menu": true
+                },
+                {
+                    "web_page_id": 54,
+                    "web_page_name": "Discharge Patient",
+                    "web_page_url": "/HCS/hcs_patient_discharge",
+                    "display_in_menu": true
+                },
+                {
+                    "web_page_id": 55,
+                    "web_page_name": "Patient Dashboard",
+                    "web_page_url": "/FDS/fds_dashboard",
+                    "display_in_menu": true
+                }
+            ]
+        },
+        {
+            "job_profile_id": 10,
+            "job_profile_name": "HCS",
+            "job_profile_description": "Hospital Care",
+            "job_profile_display": "Hospital Care",
+            "display_in_menu": true,
+            "web_page_list": [
+                {
+                    "web_page_id": 5,
+                    "web_page_name": "Supplier Master",
+                    "web_page_url": "/PUS/pus_supplier_list",
+                    "display_in_menu": true
+                },
+                {
+                    "web_page_id": 25,
+                    "web_page_name": "Building Room Bed Master",
+                    "web_page_url": "/HCS/hcs_building_room_bed_setup",
+                    "display_in_menu": true
+                },
+                {
+                    "web_page_id": 6,
+                    "web_page_name": "Sponsor Master",
+                    "web_page_url": "/BMS/bms_sponsor_master_details",
+                    "display_in_menu": true
+                },
+                {
+                    "web_page_id": 66,
+                    "web_page_name": "Item Master",
+                    "web_page_url": "/IMS/ims_items_master_form",
+                    "display_in_menu": true
+                },
+                {
+                    "web_page_id": 68,
+                    "web_page_name": "Disease Master",
+                    "web_page_url": "/HCS/hcs_disease_list",
+                    "display_in_menu": true
+                },
+                {
+                    "web_page_id": 61,
+                    "web_page_name": "Price List Master",
+                    "web_page_url": "/BMS/bms_item_price_list",
+                    "display_in_menu": true
+                },
+                {
+                    "web_page_id": 62,
+                    "web_page_name": "IPD/OPD Bill Detail",
+                    "web_page_url": "/BMS/bms_ipd_opd_bill_details",
+                    "display_in_menu": true
+                },
+                {
+                    "web_page_id": 1022,
+                    "web_page_name": "Help Desk",
+                    "web_page_url": "/HCS/hcs_user_help_desk",
+                    "display_in_menu": true,
+                    "is_default":true
+
+                }
+            ]
+        },
+        {
+            "job_profile_id": 17,
+            "job_profile_name": "EMS",
+            "job_profile_description": "Employee Management System",
+            "job_profile_display": "Employee Management System",
+            "display_in_menu": true,
+            "web_page_list": [
+                {
+                    "web_page_id": 3,
+                    "web_page_name": "Employee Master",
+                    "web_page_url": "/EMS/ems_employee_list",
+                    "display_in_menu": true
+                },
+                {
+                    "web_page_id": 49,
+                    "web_page_name": "Appointment Setup",
+                    "web_page_url": "/EMS/ems_service_provider_appointment_setup",
+                    "display_in_menu": true
+                },
+                {
+                    "web_page_id": 50,
+                    "web_page_name": "Doctor/Provider Fee Setup",
+                    "web_page_url": "/EMS/ems_service_provider_appointment_setup",
+                    "display_in_menu": true
+                },
+                {
+                    "web_page_id": 105,
+                    "web_page_name": "Provisional Monthly Attendance",
+                    "web_page_url": "/EMS/ems_employee_provisional_monthly_attendance",
+                    "display_in_menu": true
+                }
+            ]
+        },
+        {
+            "job_profile_id": 13,
+            "job_profile_name": "DMS",
+            "job_profile_description": "Diagnostic Management",
+            "job_profile_display": "Diagnostic Management",
+            "display_in_menu": true,
+            "web_page_list": [
+                {
+                    "web_page_id": 3,
+                    "web_page_name": "Component Master",
+                    "web_page_url": "/DMS/dms_components_master",
+                    "display_in_menu": true
+                },
+                {
+                    "web_page_id": 15,
+                    "web_page_name": "Anitbiotic Master",
+                    "web_page_url": "/DMS/dms_antibiotics_form",
+                    "display_in_menu": true
+                },
+                {
+                    "web_page_id": 16,
+                    "web_page_name": "Culture Master",
+                    "web_page_url": "/DMS/dms_test_components_culture_form",
+                    "display_in_menu": true
+                },
+                {
+                    "web_page_id": 17,
+                    "web_page_name": "Tabular Master",
+                    "web_page_url": "/DMS/dms_test_components_tabular",
+                    "display_in_menu": true
+                },
+                {
+                    "web_page_id": 18,
+                    "web_page_name": "Pathology Result Entry",
+                    "web_page_url": "/DMS/dms_pathology_test_result_entry",
+                    "display_in_menu": true
+                },
+                {
+                    "web_page_id": 20,
+                    "web_page_name": "Diagnostic Center Selection",
+                    "web_page_url": "/BMS/bms_billing_elect_items",
+                    "display_in_menu": true
+                },
+                {
+                    "web_page_id": 22,
+                    "web_page_name": "Sample Collection",
+                    "web_page_url": "/DMS/dms_sample_collection",
+                    "display_in_menu": true
+                }
+            ]
+        },
+        {
+            "job_profile_id": 11,
+            "job_profile_name": "BMS",
+            "job_profile_description": "Billing Management",
+            "job_profile_display": "Billing Management",
+            "display_in_menu": true,
+            "web_page_list": [
+                {
+                    "web_page_id": 59,
+                    "web_page_name": "Billing",
+                    "web_page_url": "/BMS/bms_billing",
+                    "display_in_menu": true
+                },
+                {
+                    "web_page_id": 60,
+                    "web_page_name": "Finalized IPD Bill",
+                    "web_page_url": "/BMS/bms_finalize_bill",
+                    "display_in_menu": true
+                },
+                {
+                    "web_page_id": 61,
+                    "web_page_name": "Money Receipts",
+                    "web_page_url": "/BMS/bms_money_receipts",
+                    "display_in_menu": true
+                },
+                {
+                    "web_page_id": 62,
+                    "web_page_name": "Payment Return",
+                    "web_page_url": "/BMS/bms_payment_return",
+                    "display_in_menu": true
+                },
+                {
+                    "web_page_id": 63,
+                    "web_page_name": "Receipt - Bill Adjustment",
+                    "web_page_url": "/BMS/bms_money_receipt_adjustment",
+                    "display_in_menu": true
+                }
+            ]
+        }
+    ]    
+

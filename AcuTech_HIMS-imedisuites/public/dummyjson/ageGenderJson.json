@@ -1,0 +1,395 @@
+
+{
+    "data":[
+        {
+          "reference_id": 4896,
+          "test_type": "MAMMOGRAM",
+          "genderList": [
+            {
+              "gender_code": "Male",
+              "gender_desc": "Male",
+              "AgeRangeList": [
+                {
+                  "age_from": 1,
+                  "age_from_stream": "Years",
+                  "age_to": 20,
+                  "age_to_stream": "years",
+                  "caption": "Hello"
+                }
+              ]
+            },
+            {
+              "gender_code": "FEMALE",
+              "gender_desc": "FEMALE",
+              "AgeRangeList": [
+                {
+                  "age_from": 1,
+                  "age_from_stream": "Years",
+                  "age_to": 25,
+                  "age_to_stream": "years",
+                  "caption": "Hello"
+                },
+                {
+                  "age_from": 26,
+                  "age_from_stream": "Years",
+                  "age_to": 100,
+                  "age_to_stream": "years",
+                  "caption": "Hello"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "reference_id": 4895,
+          "test_type": "GROUP_TYPE",
+          "genderList": [
+            {
+              "gender_code": "Male",
+              "gender_desc": "Male",
+              "AgeRangeList": [
+                {
+                  "age_from": 1,
+                  "age_from_stream": "Years",
+                  "age_to": 20,
+                  "age_to_stream": "years",
+                  "caption": "Hello"
+                }
+              ]
+            },
+            {
+              "gender_code": "FEMALE",
+              "gender_desc": "female",
+              "AgeRangeList": [
+                {
+                  "age_from": 1,
+                  "age_from_stream": "Years",
+                  "age_to": 25,
+                  "age_to_stream": "years",
+                  "caption": "Hello"
+                },
+                {
+                  "age_from": 26,
+                  "age_from_stream": "Years",
+                  "age_to": 100,
+                  "age_to_stream": "years",
+                  "caption": "Hello"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "reference_id": 4894,
+          "test_type": "NUMERIC",
+          "genderList": [
+            {
+              "gender_code": "Male",
+              "gender_desc": "Male",
+              "AgeRangeList": [
+                {
+                  "age_from": 1,
+                  "age_from_stream": "Years",
+                  "age_to": 20,
+                  "age_to_stream": "years",
+                  "caption": "Hello"
+                }
+              ]
+            },
+            {
+              "gender_code": "FEMALE",
+              "gender_desc": "female",
+              "AgeRangeList": [
+                {
+                  "age_from": 1,
+                  "age_from_stream": "Years",
+                  "age_to": 25,
+                  "age_to_stream": "years",
+                  "caption": "Hello"
+                },
+                {
+                  "age_from": 26,
+                  "age_from_stream": "Years",
+                  "age_to": 100,
+                  "age_to_stream": "years",
+                  "caption": "Hello"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "reference_id": 4893,
+          "test_type": "GROUP_TYPE",
+          "genderList": [
+            {
+              "gender_code": "Male",
+              "gender_desc": "Male",
+              "AgeRangeList": [
+                {
+                  "age_from": 1,
+                  "age_from_stream": "Years",
+                  "age_to": 20,
+                  "age_to_stream": "years",
+                  "caption": "Hello"
+                }
+              ]
+            },
+            {
+              "gender_code": "FEMALE",
+              "gender_desc": "female",
+              "AgeRangeList": [
+                {
+                  "age_from": 1,
+                  "age_from_stream": "Years",
+                  "age_to": 25,
+                  "age_to_stream": "years",
+                  "caption": "Hello"
+                },
+                {
+                  "age_from": 26,
+                  "age_from_stream": "Years",
+                  "age_to": 100,
+                  "age_to_stream": "years",
+                  "caption": "Hello"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "reference_id": 4892,
+          "test_type": "NUMERIC_TEXT",
+          "genderList": [
+            {
+              "gender_code": "Male",
+              "gender_desc": "Male",
+              "AgeRangeList": [
+                {
+                  "age_from": 1,
+                  "age_from_stream": "Years",
+                  "age_to": 20,
+                  "age_to_stream": "years",
+                  "caption": "Hello"
+                }
+              ]
+            },
+            {
+              "gender_code": "FEMALE",
+              "gender_desc": "female",
+              "AgeRangeList": [
+                {
+                  "age_from": 1,
+                  "age_from_stream": "Years",
+                  "age_to": 25,
+                  "age_to_stream": "years",
+                  "caption": "Hello"
+                },
+                {
+                  "age_from": 26,
+                  "age_from_stream": "Years",
+                  "age_to": 100,
+                  "age_to_stream": "years",
+                  "caption": "Hello"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "reference_id": 4890,
+          "test_type": "NUMERIC_TEXT",
+          "genderList": [
+            {
+              "gender_code": "Male",
+              "gender_desc": "Male",
+              "AgeRangeList": [
+                {
+                  "age_from": 1,
+                  "age_from_stream": "Years",
+                  "age_to": 20,
+                  "age_to_stream": "years",
+                  "caption": "Hello"
+                }
+              ]
+            },
+            {
+              "gender_code": "FEMALE",
+              "gender_desc": "female",
+              "AgeRangeList": [
+                {
+                  "age_from": 1,
+                  "age_from_stream": "Years",
+                  "age_to": 25,
+                  "age_to_stream": "years",
+                  "caption": "Hello"
+                },
+                {
+                  "age_from": 26,
+                  "age_from_stream": "Years",
+                  "age_to": 100,
+                  "age_to_stream": "years",
+                  "caption": "Hello"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "reference_id": 4889,
+          "test_type": "GROUP_TYPE",
+          "genderList": [
+            {
+              "gender_code": "Male",
+              "gender_desc": "Male",
+              "AgeRangeList": [
+                {
+                  "age_from": 1,
+                  "age_from_stream": "Years",
+                  "age_to": 20,
+                  "age_to_stream": "years",
+                  "caption": "Hello"
+                }
+              ]
+            },
+            {
+              "gender_code": "FEMALE",
+              "gender_desc": "female",
+              "AgeRangeList": [
+                {
+                  "age_from": 1,
+                  "age_from_stream": "Years",
+                  "age_to": 25,
+                  "age_to_stream": "years",
+                  "caption": "Hello"
+                },
+                {
+                  "age_from": 26,
+                  "age_from_stream": "Years",
+                  "age_to": 100,
+                  "age_to_stream": "years",
+                  "caption": "Hello"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "reference_id": 4887,
+          "test_type": "GROUP_TYPE",
+          "genderList": [
+            {
+              "gender_code": "Male",
+              "gender_desc": "Male",
+              "AgeRangeList": [
+                {
+                  "age_from": 1,
+                  "age_from_stream": "Years",
+                  "age_to": 20,
+                  "age_to_stream": "years",
+                  "caption": "Hello"
+                }
+              ]
+            },
+            {
+              "gender_code": "FEMALE",
+              "gender_desc": "female",
+              "AgeRangeList": [
+                {
+                  "age_from": 1,
+                  "age_from_stream": "Years",
+                  "age_to": 25,
+                  "age_to_stream": "years",
+                  "caption": "Hello"
+                },
+                {
+                  "age_from": 26,
+                  "age_from_stream": "Years",
+                  "age_to": 100,
+                  "age_to_stream": "years",
+                  "caption": "Hello"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "reference_id": 4887,
+          "test_type": "GROUP_TYPE",
+          "genderList": [
+            {
+              "gender_code": "Male",
+              "gender_desc": "Male",
+              "AgeRangeList": [
+                {
+                  "age_from": 1,
+                  "age_from_stream": "Years",
+                  "age_to": 20,
+                  "age_to_stream": "years",
+                  "caption": "Hello"
+                }
+              ]
+            },
+            {
+              "gender_code": "FEMALE",
+              "gender_desc": "female",
+              "AgeRangeList": [
+                {
+                  "age_from": 1,
+                  "age_from_stream": "Years",
+                  "age_to": 25,
+                  "age_to_stream": "years",
+                  "caption": "Hello"
+                },
+                {
+                  "age_from": 26,
+                  "age_from_stream": "Years",
+                  "age_to": 100,
+                  "age_to_stream": "years",
+                  "caption": "Hello"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "reference_id": 4886,
+          "test_type": "GROUP_TYPE",
+          "genderList": [
+            {
+              "gender_code": "Male",
+              "gender_desc": "Male",
+              "AgeRangeList": [
+                {
+                  "age_from": 1,
+                  "age_from_stream": "Years",
+                  "age_to": 20,
+                  "age_to_stream": "years",
+                  "caption": "Hello"
+                }
+              ]
+            },
+            {
+              "gender_code": "FEMALE",
+              "gender_desc": "female",
+              "AgeRangeList": [
+                {
+                  "age_from": 1,
+                  "age_from_stream": "Years",
+                  "age_to": 25,
+                  "age_to_stream": "years",
+                  "caption": "Hello"
+                },
+                {
+                  "age_from": 26,
+                  "age_from_stream": "Years",
+                  "age_to": 100,
+                  "age_to_stream": "years",
+                  "caption": "Hello"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+}
