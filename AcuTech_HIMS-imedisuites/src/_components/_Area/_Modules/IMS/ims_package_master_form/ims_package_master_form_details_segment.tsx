@@ -114,11 +114,34 @@ React.useEffect(() => {
       Number(type.quick_code_value_id) === Number(selectedPackageTypeId)
   );
 
-  setValue("package_type", selectedType?.description ?? null, {
+  // setValue("package_type", selectedType?.description ?? null, {
+  //   shouldDirty: false,
+  //   shouldValidate: false,
+  // });
+  const packageTypeName = selectedType?.description?.trim() ?? "";
+  setValue("package_type", packageTypeName || null, {
     shouldDirty: false,
     shouldValidate: false,
   });
+
+  if(packageTypeName) {
+    const isProcedure=packageTypeName.toLowerCase()==="procedure package";
+    const toggleValue =!isProcedure;
+    setValue("swt_is_fixed_item",toggleValue,{
+      shouldDirty:false,
+      shouldValidate:true,
+    });
+    setValue("swt_is_package_cost_fixed",toggleValue,{
+      shouldDirty:false,
+      shouldValidate:true,
+    });
+  }
+
+
+
 }, [selectedPackageTypeId, packageTypeList?.data, setValue]);
+
+
 
    const { data: statusList } = useQuery({
      queryKey: ["PKG_ITEM_STATUS"],
@@ -323,7 +346,7 @@ React.useImperativeHandle(props.segmentRef, () => ({
           )}
 
           {(columns?.atc_item?.column_visibility) && (
-            <Grid xs={12} sm={3} md={3} sx={{ order: columns?.atc_item?.column_sequence_no}}>
+            <Grid xs={12} sm={2} md={4} sx={{ order: columns?.atc_item?.column_sequence_no}}>
               <AutoCompleteRF<IItemOption>
                 name="atc_item"
                 label={columns?.atc_item?.column_display_name_1}
@@ -356,7 +379,7 @@ React.useImperativeHandle(props.segmentRef, () => ({
           )}
 
           {(columns?.ddl_package_type_id?.column_visibility ) && (
-            <Grid xs={12} sm={4} md={3}  order= {columns?.ddl_package_type_id?.column_sequence_no }>
+            <Grid xs={12} sm={3} md={2}  order= {columns?.ddl_package_type_id?.column_sequence_no }>
               <SelectRF
                 placeholder="-Select-"
                 name="ddl_package_type_id"

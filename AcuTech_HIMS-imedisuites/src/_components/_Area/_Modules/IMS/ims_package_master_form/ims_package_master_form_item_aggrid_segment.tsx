@@ -92,15 +92,15 @@ const columnDefs = React.useMemo<ColDef<any>[]>(() => [
     valueGetter: (params) => params.data?.atc_item?.item_name ?? "",
   },
 
-  {
-    headerName: columns?.ag_txt_package_name?.column_display_name_1,
-    headerTooltip: columns?.ag_txt_package_name?.column_tool_tip ?? "",
-    hide: columns?.ag_txt_package_name?.column_visibility !== true,
-    field: "ag_txt_package_name",
-    width: 140,
-    minWidth: 120,
-    valueGetter: (params) => params.data?.txt_display_name ?? "",
-  },
+  // {
+  //   headerName: columns?.ag_txt_package_name?.column_display_name_1,
+  //   headerTooltip: columns?.ag_txt_package_name?.column_tool_tip ?? "",
+  //   hide: columns?.ag_txt_package_name?.column_visibility !== true,
+  //   field: "ag_txt_package_name",
+  //   width: 140,
+  //   minWidth: 120,
+  //   valueGetter: (params) => params.data?.txt_display_name ?? "",
+  // },
   {
     headerName: columns?.ag_doctor_name?.column_display_name_1,
     headerTooltip: columns?.ag_doctor_name?.column_tool_tip ?? "",
@@ -193,7 +193,7 @@ const columnDefs = React.useMemo<ColDef<any>[]>(() => [
           </IconButton>
         </Tooltip>
 
-        <Tooltip title={columns?.ag_btn_delete?.column_tool_tip}>
+        {/* <Tooltip title={columns?.ag_btn_delete?.column_tool_tip}>
           <IconButton
             size="sm"
             variant="soft"
@@ -209,7 +209,26 @@ const columnDefs = React.useMemo<ColDef<any>[]>(() => [
           >
             <DeleteOutlineIcon sx={{ fontSize: "14px" }} />
           </IconButton>
-        </Tooltip>
+        </Tooltip> */}
+        {Number(params.data?.item_package_id ?? 0) <= 0 && (
+  <Tooltip title={columns?.ag_btn_delete?.column_tool_tip}>
+    <IconButton
+      size="sm"
+      variant="soft"
+      color="danger"
+      onClick={(event) => {
+        rowDeleteRef?.setReference(event.currentTarget);
+        setRowDeleteConfirm({
+          isPopper: true,
+          reference_id: params.data.reference_id,
+        });
+      }}
+      sx={{ p: 0.5, minWidth: 24, minHeight: 24 }}
+    >
+      <DeleteOutlineIcon sx={{ fontSize: "14px" }} />
+    </IconButton>
+  </Tooltip>
+)}
       </Stack>
     ),
   },

@@ -48,6 +48,7 @@ export type IItemsRef = {
   clearAll(): void;
   editRow(index: number, reference_id: string): void; 
   deleteRow(reference_id: string): void;
+  setUnitPrice(reference_id: string, value: string): void;
 };
 
 interface IBtnVisible {
@@ -366,6 +367,22 @@ const resetItemFields = (groupId: number, departmentId: number) => {
         //   toast.error("Please fill the Unit Price");
         //   return;
         //}
+                  const selectedItemId = Number(param.atc_item?.item_id ?? 0);
+          const selectedDoctorId = Number(
+            param.atc_employee_id?.employee_id ?? 0
+          );
+
+          const duplicateItemDoctor = itemList.some(
+            (existingItem) =>
+              Number(existingItem.atc_item?.item_id ?? 0) === selectedItemId &&
+              Number(existingItem.atc_employee_id?.employee_id ?? 0) ===
+                selectedDoctorId
+          );
+
+          if (selectedItemId > 0 && selectedDoctorId > 0 && duplicateItemDoctor) {
+            toast.error("This item is already added for this doctor");
+            return;
+          }
         const deptName = departmentList?.data?.find(
           (d: any) => d.department_id === param.ddl_department_id
         )?.department_name ?? "";
@@ -648,6 +665,23 @@ if (
 );
 
 React.useImperativeHandle(props.segmentRef, () => ({
+  setUnitPrice: (reference_id: string, value: string) => {
+  const updatedList = itemList.map((item) =>
+    item.reference_id === reference_id
+      ? { ...item, txt_unit_price: value }
+      : item
+  );
+
+  // updateItemList(updatedList);
+setItemList(updatedList);
+  // Agar isi row ka form edit ho raha hai, input ko bhi turant update karo
+  if (btnVisible.reference_id === reference_id) {
+    setValue("txt_unit_price", value, {
+      shouldDirty: true,
+      shouldValidate: true,
+    });
+  }
+},
     getData: async () => {
       const params = { itemList };
       return { isValidated: true, params };
@@ -666,7 +700,7 @@ React.useImperativeHandle(props.segmentRef, () => ({
      editRow: (index: number, reference_id: string) => {
     handleOnCard(index, reference_id);
   },
-  }),[itemList]);
+  }),[itemList,btnVisible,setValue]);
 
 
   return (
@@ -734,6 +768,7 @@ React.useImperativeHandle(props.segmentRef, () => ({
                 name="atc_item"
                 label={columns?.atc_item?.column_display_name_1}
                 rules={fieldValidations("ATC_ITEM")}
+                isVirtualization={true}
                 transformType={columns?.atc_item?.text_transformation}
                 isRequired={columns?.atc_item?.column_not_null}
                 optionList={itemCandidates?.data ?? []}
@@ -750,7 +785,7 @@ React.useImperativeHandle(props.segmentRef, () => ({
               />
             </Grid>
           )}
-
+{/* 
           {(columns?.txt_display_name?.column_visibility) && (
             <Grid xs={12} sm={4} md={3} order={columns?.txt_display_name?.column_sequence_no}>
             
@@ -762,7 +797,7 @@ React.useImperativeHandle(props.segmentRef, () => ({
                 isRequired={columns?.txt_display_name?.column_not_null}
               />
             </Grid>
-          )}
+          )} */}
 
           {(columns?.atc_employee_id?.column_visibility ) && (
             <Grid xs={12} sm={4} md={3} sx={{ 
@@ -790,7 +825,7 @@ React.useImperativeHandle(props.segmentRef, () => ({
           )}
 
           {(columns?.ddl_uom_id?.column_visibility) && (
-            <Grid xs={12} sm={3} md={2} order= {columns?.ddl_uom_id?.column_sequence_no}>
+            <Grid xs={12} sm={3} md={3} order= {columns?.ddl_uom_id?.column_sequence_no}>
               <SelectRF
                 placeholder="-Select-"
                 name="ddl_uom_id"
@@ -856,6 +891,19 @@ onChange={(event: React.ChangeEvent<HTMLInputElement>) => {
               />
             </Grid>
           )}
+          
+              {(columns?.txt_Actual_price?.column_visibility ) && (
+              <Grid xs={12} sm={2} md={2} sx={{ order: columns?.txt_Actual_price?.column_sequence_no }}>
+                            <InputRF
+                name="txt_Actual_price"
+                label={columns?.txt_Actual_price?.column_display_name_1}
+                isRequired={columns?.txt_Actual_price?.column_not_null}
+                transformType={columns?.txt_Actual_price?.text_transformation}
+                thousand_separator={true}
+                disabled={true}
+              />
+              </Grid>
+            )}
 
           {(columns?.txt_unit_price?.column_visibility ) && (
             <Grid xs={12} sm={2} md={2} sx={{ order: columns?.txt_unit_price?.column_sequence_no }}>

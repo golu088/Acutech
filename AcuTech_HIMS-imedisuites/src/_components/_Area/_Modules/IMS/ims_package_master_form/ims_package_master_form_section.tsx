@@ -190,7 +190,6 @@ const toPriceNumber = (value: unknown): number | null => {
           .filter((field: string) => field?.startsWith("price_"));
 
         const updatedList = list.map((row) => {
-          // if (oldIds.has(row.reference_id)) return row;
         const oldRow = itemList.find(
           (item) => item.reference_id === row.reference_id
         );
@@ -213,6 +212,24 @@ const toPriceNumber = (value: unknown): number | null => {
     setItemList(updatedList);
   };
 
+const handleCashPriceChange = (
+  reference_id: string,
+  value: string
+) => {
+  setItemList((rows) =>
+    rows.map((row) =>
+      row.reference_id === reference_id
+        ? {
+            ...row,
+            ag_price_cash: toPriceNumber(value),
+            txt_unit_price: value,
+          }
+        : row
+    )
+  );
+
+  itemsSegmentRef.current?.setUnitPrice(reference_id, value);
+};
   React.useEffect(() => {
   if (!packagePrices.length || !itemList.length) return;
 
@@ -403,7 +420,6 @@ const getExistingPriceId = (row: any, priceListId: number) => {
       Number(row.atc_item?.item_id)
   );
 
-  // Same item package mein kai baar ho toh quantity se row identify karein.
   const savedRow =
     matches.length === 1
       ? matches[0]
@@ -416,7 +432,6 @@ const getExistingPriceId = (row: any, priceListId: number) => {
     (price: any) => Number(price.price_list_id) === priceListId
   );
 
-  // Duplicate records hon toh sabse bada record ID wala current record chunein.
   const currentPrice = matchingPrices.reduce(
     (latest: any, price: any) =>
       !latest ||
@@ -429,7 +444,6 @@ const getExistingPriceId = (row: any, priceListId: number) => {
 
   return currentPrice?.item_package_price_id;
 };
-// check
 
 
 const json_package_items_price = priceGridRows.map((row: any) => ({
@@ -443,9 +457,7 @@ price_list: [
   ...(cashMetadata && isCashVisible
     ? [
         {
-          // price_list_id: cashMetadata.price_list_id,
           
-          // price_list_name: cashMetadata.price_list_name,
           price_list_id: cashMetadata.price_list_id,
           item_package_price_id: getExistingPriceId(
             row,
@@ -470,8 +482,6 @@ price_list: [
       const field = col.field as string;
 
       return {
-        // price_list_id: Number(field.replace("price_", "")),
-        // price_list_name: col.headerName,                           
         price_list_id: Number(field.replace("price_", "")),
           item_package_price_id: getExistingPriceId(
             row,
@@ -578,7 +588,6 @@ window.history.replaceState(null, "", url.toString());
           isSavingLoading: false,
           isNavigator: true,
         }));
-        // toast.success(res?.title);
         toast.success(
   res?.title ?? "Data has been saved successfully."
 );
@@ -616,7 +625,6 @@ const onHandleItemClick = React.useCallback((pkg_id: number) => {
   const id = Number(pkg_id);
   if (!id) return;
 
-  // Same package par dobara click ho toh form clear mat karein.
   if (lastNavigatorPackageIdRef.current === id) {
     setSectionProperties((prev) => ({ ...prev, isNavigator: false }));
     return;
@@ -629,17 +637,8 @@ const onHandleItemClick = React.useCallback((pkg_id: number) => {
   setPackageId(id);
   setSectionProperties((prev) => ({ ...prev, isNavigator: false }));
 }, []);
-  // const onHandleItemClick = React.useCallback(async (pkg_id: number) => {
-  //   setPackageId(0);
-  //   setActiveTab(Tab_Items);
-  //   detailsSegmentRef.current?.clearAll();
-  //   itemsSegmentRef.current?.clearAll();
-  //   setPackageId(pkg_id);
-  //   setSectionProperties((prev) => ({ ...prev, isNavigator: false }));
-  // }, []);
-
-
-  if (isFormLoading === true && isFormError === false) {
+  
+   if (isFormLoading === true && isFormError === false) {
   return <Loader1 msg="Loading..." />;
 }
 
@@ -682,9 +681,7 @@ const onHandleItemClick = React.useCallback((pkg_id: number) => {
       segmentRef={detailsSegmentRef}
       tab_package_details={segmentColValues.tab_package_details}
         packageDataN={packageHeader}
-//         packageDataN={
-//   (packageDetails as any)?.data?.[0]?.json_package?.[0] ?? null
-// }
+
     />
   </Grid>
 )}
@@ -756,9 +753,7 @@ const onHandleItemClick = React.useCallback((pkg_id: number) => {
       segmentRef={itemsSegmentRef}
       tab_package_items={segmentColValues?.tab_package_items}
       packageItemsList={packageItems}
-//       packageItemsList={
-//   (packageDetails as any)?.data?.[0]?.json_package_item ?? []
-// }
+
       onItemListChange={handleItemListChange}
 
     />
@@ -771,9 +766,7 @@ const onHandleItemClick = React.useCallback((pkg_id: number) => {
       onEditRow={(index: number, reference_id: string) => {
         itemsSegmentRef.current?.editRow(index, reference_id);
       }}
-      // onDeleteRow={(reference_id: string) => {
-      //   setItemList((prev) => prev.filter((r) => r.reference_id !== reference_id));
-      // }}
+     
       onDeleteRow={(reference_id: string) => {
   itemsSegmentRef.current?.deleteRow(reference_id);
 }}
@@ -821,6 +814,7 @@ const onHandleItemClick = React.useCallback((pkg_id: number) => {
       onCashDelete={() => setIsCashVisible(false)}  
             onPriceColsChange={handlePriceColsChange}
   cashPriceList={cashPriceList}
+    onCashPriceChange={handleCashPriceChange}
 
       />
       </TabPanel>

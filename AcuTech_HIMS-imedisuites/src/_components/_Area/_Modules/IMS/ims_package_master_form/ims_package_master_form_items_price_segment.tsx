@@ -54,7 +54,7 @@ interface Iprops {
   tab_package_items_price: IRegistrationFormTabDetails | undefined;
   activeTab?: number;
   cashPriceList?: any;
-
+onCashPriceChange?: (reference_id: string, value: string) => void;
 }
 
 
@@ -326,19 +326,48 @@ onCellMouseDown={(params) => {
 onRowClicked={(params) => {
   handleSelectRow(params.data);  
 }}
-onCellValueChanged={(params) => {
+// onCellValueChanged={(params) => {
    
+//   const field = params.colDef.field;
+//   if (field === "ag_price_cash") {
+//   props.onCashPriceChange?.(
+//     params.data.reference_id,
+//     params.newValue == null ? "" : String(params.newValue)
+//   );
+// }
+//   if (!field || !params.data?.reference_id) return;
+
+//   props.onItemListChange((currentRows) =>
+//   currentRows.map((row) =>
+//     row.reference_id === params.data.reference_id
+//       ? { ...row, [field]: params.newValue }
+//       : row
+//   )
+// );
+
+// }}
+onCellValueChanged={(params) => {
   const field = params.colDef.field;
-  if (!field || !params.data?.reference_id) return;
+  const referenceId = params.data?.reference_id;
 
+  if (!field || !referenceId) return;
+
+  const newValue =
+    params.newValue == null ? "" : String(params.newValue);
+
+  // Price grid ki row update karo
   props.onItemListChange((currentRows) =>
-  currentRows.map((row) =>
-    row.reference_id === params.data.reference_id
-      ? { ...row, [field]: params.newValue }
-      : row
-  )
-);
+    currentRows.map((row) =>
+      row.reference_id === referenceId
+        ? { ...row, [field]: params.newValue }
+        : row
+    )
+  );
 
+  // Sirf Cash price edit hone par Unit Price sync karo
+  if (field === "ag_price_cash") {
+    props.onCashPriceChange?.(referenceId, newValue);
+  }
 }}
 />
 
