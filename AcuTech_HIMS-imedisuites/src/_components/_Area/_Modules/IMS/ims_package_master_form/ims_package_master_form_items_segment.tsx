@@ -446,7 +446,12 @@ React.useEffect(() => {
     return;
   }
 
-  const loadedItems = packageItems.map((item: any) => {
+  const loadedItems = [...packageItems]
+  .sort(
+    (a: any, b: any) =>
+      Number(a.txt_sequence_number ?? 0) -
+      Number(b.txt_sequence_number ?? 0)
+  ).map((item: any) => {
     const matchingUom = uoms.find(
       (uom: any) => Number(uom.uom_id) === Number(item.ddl_uom_id)
     );

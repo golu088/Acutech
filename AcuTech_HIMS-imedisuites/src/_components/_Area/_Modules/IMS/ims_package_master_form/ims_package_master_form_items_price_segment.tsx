@@ -302,12 +302,21 @@ const columnDefs = React.useMemo<ColDef<any>[]>(() => [
   ),
 ], [columns, props.extraColDefs, props.isCashVisible, cashDeleteRef,  props.packageId,  cashLabel
 ]);
-
+console.table(
+  props.itemList.map((row) => ({
+    reference_id: row.reference_id,
+    item: row.atc_item?.item_name,
+    sequence: row.txt_sequence_number,
+    cash: row.ag_price_cash,
+    abdm: row.price_123, // yahan actual ABDM field, jaise price_<id>, likho
+  }))
+);
   return (
     <>
     <Box>
       
       <Box className="ag-theme-balham" sx={{height: "270px", width: "100%" , p: 0.5 }}>
+        
        <AgGridReact
   ref={gridRef}
   rowData={
@@ -326,6 +335,7 @@ onCellMouseDown={(params) => {
 onRowClicked={(params) => {
   handleSelectRow(params.data);  
 }}
+
 // onCellValueChanged={(params) => {
    
 //   const field = params.colDef.field;
@@ -346,6 +356,29 @@ onRowClicked={(params) => {
 // );
 
 // }}
+// onCellValueChanged={(params) => {
+//   const field = params.colDef.field;
+//   const referenceId = params.data?.reference_id;
+
+//   if (!field || !referenceId) return;
+
+//   const newValue =
+//     params.newValue == null ? "" : String(params.newValue);
+
+//   // Price grid ki row update karo
+//   props.onItemListChange((currentRows) =>
+//     currentRows.map((row) =>
+//       row.reference_id === referenceId
+//         ? { ...row, [field]: params.newValue }
+//         : row
+//     )
+//   );
+
+//   // Sirf Cash price edit hone par Unit Price sync karo
+//   if (field === "ag_price_cash") {
+//     props.onCashPriceChange?.(referenceId, newValue);
+//   }
+// }}
 onCellValueChanged={(params) => {
   const field = params.colDef.field;
   const referenceId = params.data?.reference_id;
@@ -355,19 +388,20 @@ onCellValueChanged={(params) => {
   const newValue =
     params.newValue == null ? "" : String(params.newValue);
 
-  // Price grid ki row update karo
-  props.onItemListChange((currentRows) =>
-    currentRows.map((row) =>
+  if (field === "ag_price_cash") {
+    // Cash + Unit Price ka parent update callback karega
+    props.onCashPriceChange?.(referenceId, newValue);
+    return;
+  }
+
+  // ABDM/BSKY jaise doosre price fields ko update karo
+  props.onItemListChange((rows) =>
+    rows.map((row) =>
       row.reference_id === referenceId
         ? { ...row, [field]: params.newValue }
         : row
     )
   );
-
-  // Sirf Cash price edit hone par Unit Price sync karo
-  if (field === "ag_price_cash") {
-    props.onCashPriceChange?.(referenceId, newValue);
-  }
 }}
 />
 
