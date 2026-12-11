@@ -193,9 +193,26 @@ const toPriceNumber = (value: unknown): number | null => {
         const oldRow = itemList.find(
           (item) => item.reference_id === row.reference_id
         );
+        // if (oldRow) {
+        //   return { ...oldRow, ...row };
+        // }
+
         if (oldRow) {
-          return { ...oldRow, ...row };
-        }
+  const oldUnitPrice = toPriceNumber(oldRow.txt_unit_price);
+  const newUnitPrice = toPriceNumber(row.txt_unit_price);
+
+  const unitPriceChanged = oldUnitPrice !== newUnitPrice;
+
+  return {
+    ...oldRow,
+    ...row,
+
+    // Unit Price badla ho tabhi Cash ko uske barabar karein
+    ...(unitPriceChanged
+      ? { ag_price_cash: newUnitPrice }
+      : {}),
+  };
+}
           return {
             ...row,
            

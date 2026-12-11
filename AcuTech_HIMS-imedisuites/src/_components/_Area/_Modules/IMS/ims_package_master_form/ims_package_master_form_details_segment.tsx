@@ -324,6 +324,7 @@ React.useImperativeHandle(props.segmentRef, () => ({
                 name="txt_package_name"
                label={columns?.txt_package_name?.column_display_name_1 }
                isRequired={columns?.txt_package_name?.column_not_null}
+               title={columns?.txt_package_name?.column_tool_tip?? undefined}
               rules={fieldValidations("TXT_PACKAGE_NAME")}
               transformType={columns?.txt_package_name?.text_transformation}
 
@@ -339,6 +340,7 @@ React.useImperativeHandle(props.segmentRef, () => ({
                 label={columns?.txt_package_code?.column_display_name_1 }
                 isRequired={columns?.txt_package_code?.column_not_null}
                 rules={fieldValidations("TXT_PACKAGE_CODE")}
+                title={columns?.txt_package_code?.column_tool_tip?? undefined}
                 transformType={columns?.txt_package_code?.text_transformation}
 
               />
@@ -352,6 +354,7 @@ React.useImperativeHandle(props.segmentRef, () => ({
                 label={columns?.atc_item?.column_display_name_1}
                 rules={fieldValidations("ATC_ITEM")}
                 transformType={columns?.atc_item?.text_transformation}
+                title={columns?.atc_item?.column_tool_tip?? undefined}
                 isRequired={columns?.atc_item?.column_not_null}
                 // apiFn={() => `${ApiBaseAddress}${vMasterAPIPath}/v1/IMS/IMS_items/GetBillingItemList?status=true & flag=ONLY_PACKAGE_ITEMS`}
                 optionList={packageCandidates?.data ?? []}
@@ -372,8 +375,9 @@ React.useImperativeHandle(props.segmentRef, () => ({
                 name="txt_sequence_number"
                 label={columns?.txt_sequence_number?.column_display_name_1 }
                 transformType={columns?.txt_sequence_number?.text_transformation}
-                rules={fieldValidations("TXT_SEQUENCE_NUMBER")}
+                // rules={fieldValidations("TXT_SEQUENCE_NUMBER")}
                 isRequired={columns?.txt_sequence_number?.column_not_null}
+                title={columns?.txt_sequence_number?.column_tool_tip?? undefined}
               />
             </Grid>
           )}
@@ -386,7 +390,7 @@ React.useImperativeHandle(props.segmentRef, () => ({
                 rules={fieldValidations("DDL_PACKAGE_TYPE_ID")}
                 label={columns?.ddl_package_type_id?.column_display_name_1}
                 transformType={columns?.ddl_package_type_id?.text_transformation}
-
+                title={columns?.ddl_package_type_id?.column_tool_tip?? undefined}
                 isRequired={columns?.ddl_package_type_id?.column_not_null }
               >
               
@@ -404,6 +408,7 @@ React.useImperativeHandle(props.segmentRef, () => ({
             <Grid xs={12} sm={6} md={6}  order={columns?.txt_description?.column_sequence_no }>
               <TextAreaRF name="txt_description" label={columns?.txt_description?.column_display_name_1}
                rules={fieldValidations("TXT_DESCRIPTION")}
+               title={columns?.txt_description?.column_tool_tip?? undefined}
               isRequired={columns?.txt_description?.column_not_null}
               />
             </Grid>
@@ -414,6 +419,7 @@ React.useImperativeHandle(props.segmentRef, () => ({
               <TextAreaRF name="txt_notes" label={columns?.txt_notes?.column_display_name_1}
                rules={fieldValidations("TXT_NOTES")} 
                isRequired={columns?.txt_notes?.column_not_null}
+               title={columns?.txt_notes?.column_tool_tip?? undefined}
                />
               </Grid>
             )}
@@ -427,6 +433,7 @@ React.useImperativeHandle(props.segmentRef, () => ({
                           label={columns?.swt_status?.column_display_name_1}
                           rules={fieldValidations("SWT_STATUS")}
                           isRequired={columns?.swt_status?.column_not_null}
+                          title={columns?.swt_status?.column_tool_tip?? undefined}
                           transformType={columns?.swt_status?.text_transformation}
                         >
                           {statusList?.data?.map((status: any) => (
@@ -438,7 +445,7 @@ React.useImperativeHandle(props.segmentRef, () => ({
                       </Grid>
                     )}
           
-
+            
           {(columns?.swt_opd_consultation_free_rule?.column_visibility ) && (
             <Grid xs={6} sm={3} md={3} sx={{ order: columns?.swt_opd_consultation_free_rule?.column_sequence_no , display: "flex", flexDirection: "column", alignItems: "center" }}>
               <FormLabelAT>{columns?.swt_opd_consultation_free_rule?.column_display_name_1}

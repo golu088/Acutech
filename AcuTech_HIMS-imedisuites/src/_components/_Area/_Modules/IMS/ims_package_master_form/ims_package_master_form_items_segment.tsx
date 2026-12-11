@@ -35,6 +35,13 @@ import {
   IEmployeeOption,
   IRegistrationFormTabDetails,
 } from "./Iims_package_master_form";
+import { format } from "date-fns";
+import { GetPriceListDetailsEP } from
+  "@acutech_WEP_GLOBAL/BMS/bms_price_listsWEB/bms_price_listsWEB";
+import { IGetPriceListDetailsEP } from
+  "@acutech_WEP_GLOBAL/BMS/bms_price_listsWEB/Ibms_price_listsWEB";
+
+
 
 interface Iprops {
   tab_package_items: IRegistrationFormTabDetails | undefined;
@@ -104,7 +111,55 @@ const columns = props?.tab_package_items?.columns;
   React.useState<number | null>(null);
 
   const selectedItem =watch("atc_item");
-  
+  const billingDate = format(new Date(), "yyyy-MM-dd");
+
+const { data: actualPriceData } = useQuery<IGetPriceListDetailsEP | null>({
+  queryKey: [
+    "PackageMasterActualPrice",
+    selectedItem?.item_id,
+    billingDate,
+  ],
+  enabled: Number(selectedItem?.item_id ?? 0) > 0,
+  refetchOnWindowFocus: false,
+
+  queryFn: async () => {
+    const res = await GetPriceListDetailsEP(
+      Number(selectedItem?.item_id ?? 0),
+      0,                                  
+      0,                                  
+      billingDate,                        
+      0,                                  
+      true,                               
+      5,                                  
+      1,                                  
+      JSON.stringify({
+        flag: "DEFAULT_PRICE_LIST_CASH",
+      })
+    );
+
+    const data = res?.data;
+    return Array.isArray(data) ? data[0] ?? null : data ?? null;
+  },
+});
+
+
+React.useEffect(() => {
+  const actualPrice = actualPriceData?.price_amount;
+
+  setValue(
+    "txt_Actual_price",
+    actualPrice == null ? "" : String(actualPrice),
+    {
+      shouldDirty: false,
+      shouldValidate: false,
+    }
+  );
+}, [
+  actualPriceData,
+  selectedItem?.item_id,
+  btnVisible.reference_id,
+  setValue,
+]);
   
     
    
@@ -335,6 +390,22 @@ const resetItemFields = (groupId: number, departmentId: number) => {
     const num = Number(seq);
     return Number.isNaN(num)?seq.toLowerCase(): String(num);
   }
+
+  const getNextSequenceNo = () => {
+  const maxSequenceNo = itemList.reduce((max, item) => {
+    const sequenceNo = Number(
+      String(item.txt_sequence_number ?? "").trim()
+    );
+
+    return Number.isFinite(sequenceNo) && sequenceNo > max
+      ? sequenceNo
+      : max;
+  }, 0);
+
+  return maxSequenceNo + 1;
+};
+
+
    const handleOnAddclick = () => {
     const quantity = getValues("txt_quantity");
     if (quantity == null || String(quantity).trim() === "") {
@@ -343,6 +414,19 @@ const resetItemFields = (groupId: number, departmentId: number) => {
         shouldValidate: true,
       });
     }
+
+     const enteredSequenceNo = String(
+    getValues("txt_sequence_number") ?? ""
+  ).trim();
+
+  if (enteredSequenceNo === "") {
+    setValue("txt_sequence_number", String(getNextSequenceNo()), {
+      shouldDirty: true,
+      shouldValidate: true,
+    });
+  }
+
+
     handleSubmit(
       (param: IPackageItemDefaultValue) => {
 
@@ -909,12 +993,13 @@ onChange={(event: React.ChangeEvent<HTMLInputElement>) => {
               />
               </Grid>
             )}
-
+      
           {(columns?.txt_unit_price?.column_visibility ) && (
             <Grid xs={12} sm={2} md={2} sx={{ order: columns?.txt_unit_price?.column_sequence_no }}>
               <InputRF
                 name="txt_unit_price"
                 label={columns?.txt_unit_price?.column_display_name_1}
+                title={columns?.txt_unit_price?.column_tool_tip ?? undefined}
                 thousand_separator={true}
                 isRequired={columns?.txt_unit_price?.column_not_null}
                 transformType={columns?.txt_unit_price?.text_transformation}
