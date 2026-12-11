@@ -463,10 +463,11 @@ const resetItemFields = (groupId: number, departmentId: number) => {
                 selectedDoctorId
           );
 
-          if (selectedItemId > 0 && selectedDoctorId > 0 && duplicateItemDoctor) {
+          if ( selectedDoctorId===0 && selectedItemId > 0 && selectedDoctorId > 0 && duplicateItemDoctor) {
             toast.error("This item is already added for this doctor");
             return;
           }
+         
         const deptName = departmentList?.data?.find(
           (d: any) => d.department_id === param.ddl_department_id
         )?.department_name ?? "";
@@ -803,6 +804,7 @@ setItemList(updatedList);
 }}
             rules={fieldValidations("DDL_DEPARTMENT_GROUP_ID")}
             isRequired={columns?.ddl_department_group_id?.column_not_null}
+            title={columns?.ddl_department_group_id?.column_tool_tip?? undefined}
             transformType={columns?.ddl_department_group_id?.text_transformation}>
               <Option value={0}>-Select-</Option>
               {!isDeptGroupLoading && deptGroupList?.data
@@ -825,6 +827,7 @@ setItemList(updatedList);
                 rules={fieldValidations("DDL_DEPARTMENT_ID")}
                 transformType={columns?.ddl_department_id?.text_transformation}
                 isRequired={columns?.ddl_department_id?.column_not_null}
+                title={columns?.ddl_department_id?.column_tool_tip?? undefined}
                 onChange={(newValue:unknown) => {
                   resetItemFields(
                     Number(watchDeptGroupId ?? 0),
@@ -855,19 +858,21 @@ setItemList(updatedList);
             >
               <AutoCompleteRF<IItemOption>
                 name="atc_item"
+              
                 label={columns?.atc_item?.column_display_name_1}
                 rules={fieldValidations("ATC_ITEM")}
                 isVirtualization={true}
                 transformType={columns?.atc_item?.text_transformation}
                 isRequired={columns?.atc_item?.column_not_null}
                 optionList={itemCandidates?.data ?? []}
+                    title={columns?.atc_item?.column_tool_tip?? undefined}
                     pLoading={isItemsLoading}
                     openOnFocus
                 getOptionLabel={(option: IItemOption) => `${option.item_name}`}
                 isOptionEqualToValue={(a: IItemOption, b: IItemOption) => a.item_id === b.item_id}
                 renderOption={(propss: any, option: IItemOption) => (
                   <AutocompleteOption {...propss} key={option.item_id}>
-                    {option.item_name}
+                  {option.item_name}
                   </AutocompleteOption>
                 )}
                 defaultValue={null}
@@ -900,6 +905,7 @@ setItemList(updatedList);
                 transformType={columns?.atc_employee_id?.text_transformation}              
                   isRequired={columns?.atc_employee_id?.column_not_null}
                 label={columns?.atc_employee_id?.column_display_name_1 }
+                title={columns?.atc_employee_id?.column_tool_tip?? undefined}
                  optionList={doctorList?.data ?? []}
                 getOptionLabel={(option: IEmployeeOption) =>`${option.employee_name}`}
                 isOptionEqualToValue={(a: IEmployeeOption, b: IEmployeeOption) => a.employee_name === b.employee_name}
@@ -919,6 +925,7 @@ setItemList(updatedList);
                 placeholder="-Select-"
                 name="ddl_uom_id"
                 label={columns?.ddl_uom_id?.column_display_name_1}
+                title={columns?.ddl_uom_id?.column_tool_tip?? undefined}
                 transformtype={columns?.ddl_uom_id?.text_transformation}
                 isRequired={columns?.ddl_uom_id?.column_not_null}
                 rules={fieldValidations("DDL_UOM_ID")}
@@ -940,6 +947,7 @@ setItemList(updatedList);
                 label={columns?.txt_quantity?.column_display_name_1}
                 isRequired={columns?.txt_quantity?.column_not_null}
                 transformType={columns?.txt_quantity?.text_transformation}
+                title={columns?.txt_quantity?.column_tool_tip?? undefined}
                 // rules={fieldValidations("TXT_QUANTITY")}
                 rules={{
   ...fieldValidations("TXT_QUANTITY"),
@@ -988,6 +996,7 @@ onChange={(event: React.ChangeEvent<HTMLInputElement>) => {
                 label={columns?.txt_Actual_price?.column_display_name_1}
                 isRequired={columns?.txt_Actual_price?.column_not_null}
                 transformType={columns?.txt_Actual_price?.text_transformation}
+                title={columns?.txt_Actual_price?.column_tool_tip ?? undefined}
                 thousand_separator={true}
                 disabled={true}
               />
@@ -1015,6 +1024,7 @@ onChange={(event: React.ChangeEvent<HTMLInputElement>) => {
                 label={columns?.txt_sequence_number?.column_display_name_1 }
                 rules={fieldValidations("TXT_SEQUENCE_NUMBER")}
                 transformType={columns?.txt_sequence_number?.text_transformation}
+                title={columns?.txt_sequence_number?.column_tool_tip ?? undefined}
                 isRequired={columns?.txt_sequence_number?.column_not_null}
               />
             </Grid>
@@ -1029,6 +1039,7 @@ onChange={(event: React.ChangeEvent<HTMLInputElement>) => {
                 name="swt_status"
                 rules={fieldValidations("SWT_STATUS")}
                 transformType={columns?.swt_status?.text_transformation}
+                title={columns?.swt_status?.column_tool_tip ?? undefined}
                 label={columns?.swt_status?.column_display_name_1}
                 isRequired={columns?.swt_status?.column_not_null}
               >

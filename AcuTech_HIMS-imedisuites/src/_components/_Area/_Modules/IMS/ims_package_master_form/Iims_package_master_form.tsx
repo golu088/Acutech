@@ -37,6 +37,7 @@ export interface IPackageColumnDetails {
   txt_quantity?: ISegmentColumnValue;
   atc_employee_id?: ISegmentColumnValue;
   txt_unit_price?: ISegmentColumnValue;
+  txt_Actual_price?: ISegmentColumnValue;
   btn_add?: ISegmentColumnValue;
   txt_display_name?: ISegmentColumnValue;
   sl_no?: ISegmentColumnValue;
@@ -75,7 +76,7 @@ export interface IPackageDefaultValue {
   swt_is_amount_show_in_billing: boolean;
   swt_is_fixed_item: boolean;
   swt_is_package_cost_fixed: boolean;
-  ddl_package_type_id: number;
+  ddl_package_type_id: string;
   swt_is_auto_billing: boolean;
   txt_notes: string;
   package_type: string | null;
@@ -83,6 +84,7 @@ export interface IPackageDefaultValue {
 
 export interface IPackageItemDefaultValue {
   reference_id: string;
+  item_package_id?: number;
   ddl_department_group_id: number;
   ddl_department_id: number;
   atc_item: IItemOption | null;

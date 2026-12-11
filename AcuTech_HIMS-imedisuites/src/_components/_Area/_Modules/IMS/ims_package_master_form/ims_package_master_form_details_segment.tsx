@@ -109,24 +109,24 @@ const selectedPackageTypeId = watch("ddl_package_type_id");
 React.useEffect(() => {
   if (!Array.isArray(packageTypeList?.data)) return;
 
-  const selectedType = packageTypeList.data.find(
-    (type: IQuickCode) =>
-      Number(type.quick_code_value_id) === Number(selectedPackageTypeId)
-  );
+  // const selectedType = packageTypeList.data.find(
+  //   (type: IQuickCode) =>
+  //     Number(type.quick_code_value_id) === Number(selectedPackageTypeId)
+  // );
 
   // setValue("package_type", selectedType?.description ?? null, {
   //   shouldDirty: false,
   //   shouldValidate: false,
   // });
-  const packageTypeName = selectedType?.description?.trim() ?? "";
-  setValue("package_type", packageTypeName || null, {
-    shouldDirty: false,
-    shouldValidate: false,
-  });
+  // const packageTypeName = selectedType?.description?.trim() ?? "";
+  // setValue("package_type", packageTypeName || null, {
+  //   // shouldDirty: false,
+  //   // shouldValidate: false,
+  // });
 
-  if(packageTypeName) {
-    const isProcedure=packageTypeName.toLowerCase()==="procedure package";
-    const toggleValue =!isProcedure;
+  if(selectedPackageTypeId) {
+    const toggleValue=selectedPackageTypeId==="PROCEDURE";
+    
     setValue("swt_is_fixed_item",toggleValue,{
       shouldDirty:false,
       shouldValidate:true,
@@ -395,7 +395,7 @@ React.useImperativeHandle(props.segmentRef, () => ({
               >
               
                         {packageTypeList?.data?.map((data:IQuickCode) => (
-                                                <Option key={data.quick_code_value_id} value={data.quick_code_value_id}>
+                                                <Option key={data.quick_code_value_id} value={data.code}>
                                                   {data.description}
                                                 </Option>
                                               ))}

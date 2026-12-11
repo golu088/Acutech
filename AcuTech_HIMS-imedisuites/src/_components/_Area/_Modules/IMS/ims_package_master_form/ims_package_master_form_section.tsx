@@ -183,7 +183,7 @@ const toPriceNumber = (value: unknown): number | null => {
 };
 
     const handleItemListChange = (list: any[]) => {
-       const oldIds = new Set(itemList.map((row) => row.reference_id));
+      // const oldIds = new Set(itemList.map((row) => row.reference_id));
 
         const priceFields = priceColDefs
           .map((col: any) => col.field)
