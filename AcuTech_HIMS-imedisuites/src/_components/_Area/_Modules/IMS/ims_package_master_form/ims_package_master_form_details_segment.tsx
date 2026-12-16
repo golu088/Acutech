@@ -109,21 +109,6 @@ const Ims_package_master_form_details_segment = (props: Iprops) => {
   React.useEffect(() => {
     if (!Array.isArray(packageTypeList?.data)) return;
 
-    // const selectedType = packageTypeList.data.find(
-    //   (type: IQuickCode) =>
-    //     Number(type.quick_code_value_id) === Number(selectedPackageTypeId)
-    // );
-
-    // setValue("package_type", selectedType?.description ?? null, {
-    //   shouldDirty: false,
-    //   shouldValidate: false,
-    // });
-    // const packageTypeName = selectedType?.description?.trim() ?? "";
-    // setValue("package_type", packageTypeName || null, {
-    //   // shouldDirty: false,
-    //   // shouldValidate: false,
-    // });
-
     if (selectedPackageTypeId) {
       const toggleValue = selectedPackageTypeId === "PROCEDURE";
 
@@ -136,9 +121,6 @@ const Ims_package_master_form_details_segment = (props: Iprops) => {
         shouldValidate: true,
       });
     }
-
-
-
   }, [selectedPackageTypeId, packageTypeList?.data, setValue]);
 
 
@@ -149,7 +131,7 @@ const Ims_package_master_form_details_segment = (props: Iprops) => {
     queryFn: async () => await GetStatusValueEP("STATUS"),
   });
 
-  const { data: packageCandidates, isLoading: isPackageLoading } = useQuery({
+  const { data: packageitems, isLoading: isPackageLoading } = useQuery({
     queryKey: ["PKG_BILLING"],
     queryFn: () => GetBillingItemListEP("ONLY_PACKAGE_ITEMS"),
   });
@@ -280,7 +262,6 @@ const Ims_package_master_form_details_segment = (props: Iprops) => {
   );
 
 
-
   React.useImperativeHandle(props.segmentRef, () => ({
     getData: async () => {
       let isValidated = true;
@@ -357,7 +338,7 @@ const Ims_package_master_form_details_segment = (props: Iprops) => {
                   title={columns?.atc_item?.column_tool_tip ?? undefined}
                   isRequired={columns?.atc_item?.column_not_null}
                   // apiFn={() => `${ApiBaseAddress}${vMasterAPIPath}/v1/IMS/IMS_items/GetBillingItemList?status=true & flag=ONLY_PACKAGE_ITEMS`}
-                  optionList={packageCandidates?.data ?? []}
+                  optionList={packageitems?.data ?? []}
                   pLoading={isPackageLoading}
                   getOptionLabel={(option: IItemOption) => `${option.item_name}`}
                   isOptionEqualToValue={(a: IItemOption, b: IItemOption) => a.item_id === b.item_id}

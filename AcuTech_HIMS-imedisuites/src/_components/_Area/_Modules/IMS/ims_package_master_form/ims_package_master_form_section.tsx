@@ -232,6 +232,7 @@ const Ims_package_master_form_section = (props: Iprops) => {
     setItemList(updatedList);
   };
 
+
   const handleCashPriceChange = (
     reference_id: string,
     value: string
@@ -269,22 +270,6 @@ const Ims_package_master_form_section = (props: Iprops) => {
           );
 
         const latestPriceByListId = new Map<number, any>();
-
-        for (const price of savedRow?.price_list ?? []) {
-          const listId = Number(price.price_list_id);
-          const current = latestPriceByListId.get(listId);
-
-          if (
-            !current ||
-            Number(price.item_package_price_id ?? 0) >
-            Number(current.item_package_price_id ?? 0)
-          ) {
-            latestPriceByListId.set(listId, price);
-          }
-        }
-
-
-
         for (const price of savedRow?.price_list ?? []) {
           const listId = Number(price.price_list_id);
           const current = latestPriceByListId.get(listId);
@@ -324,10 +309,9 @@ const Ims_package_master_form_section = (props: Iprops) => {
     );
   }, [packagePrices, itemList.length, packageId]);
 
+
   const handlePriceColsChange = (cols: any[]) => {
     const previousFields = new Set(priceColDefs.map((col: any) => col.field));
-
-
     const newlyAddedFields = cols
       .map((col: any) => col.field)
       .filter(
@@ -570,8 +554,7 @@ const Ims_package_master_form_section = (props: Iprops) => {
       //   res?.action ?? savedRow?.action ?? ""
       // ).toUpperCase();
 
-      const saveSucceeded =
-        Boolean(res) && res.message?.exception == null;
+      const saveSucceeded = Boolean(res) && res.message?.exception == null;
       if (saveSucceeded) {
 
         const liveName = detailsSegmentRef.current?.getPackageName() ?? "";

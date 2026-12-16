@@ -10,17 +10,11 @@ const Page = () => {
   const packageId = Number(search ?? 0);
 
 
-  // when  backend add package master, then remove so that in header automatically show the package in header master 
-  // // const pageHeaderConfig = React.useMemo(
-  // //   () => ({ page_title: "Package Master" }),
-  // //   []
-  // // );
-  // usePageHeader(pageHeaderConfig);
 
   return (
     <React.Fragment>
       <Ims_package_master_form_section
-        packageId={packageId} 
+        packageId={packageId}
       />
     </React.Fragment>
   );
