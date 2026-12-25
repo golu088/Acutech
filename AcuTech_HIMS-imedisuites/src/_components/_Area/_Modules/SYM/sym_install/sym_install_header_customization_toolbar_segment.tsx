@@ -14,13 +14,13 @@ import {
 } from "@mui/joy";
 import SelectRF from "@acutech_lib/SelectRF";
 import AutoCompleteRF from "@acutech_lib/AutoCompleteRF";
+import ActionContainer from "@acutech_CONTAINTER/ActionContainer";
 
 interface IHeaderToolbarForm {
     ddl_font_family: string;
     atc_font_size: string;
 }
 
-const fontSizes = ["12px", "14px", "16px", "18px", "20px", "24px"];
 
 const backgroundColors = [
     { name: "White", value: "#ffffff" },
@@ -44,25 +44,20 @@ const Sym_install_header_customization_toolbar_segment = () => {
 
     return (
         <FormProvider {...formMethods}>
-            <Box
+            {/* <Box
                 sx={{
                     p: 1.5,
                     border: "1px solid #b1cfed",
                     borderRadius: "sm",
                     backgroundColor: "#f0f9fc",
                 }}
-            >
-                <Typography level="title-sm" sx={{ mb: 1 }}>
-                    Header Customization
-                </Typography>
+            > */}
+
+            <ActionContainer>
 
                 <Grid container spacing={1} alignItems="flex-end">
                     <Grid xs={12} sm={6} md={3}>
                         <SelectRF name="ddl_font_family" label="Font Family">
-                            <Option value="Arial">Arial</Option>
-                            <Option value="Roboto">Roboto</Option>
-                            <Option value="Georgia">Georgia</Option>
-                            <Option value="Times New Roman">Times New Roman</Option>
                         </SelectRF>
                     </Grid>
 
@@ -70,9 +65,6 @@ const Sym_install_header_customization_toolbar_segment = () => {
                         <AutoCompleteRF
                             name="atc_font_size"
                             label="Font Size"
-                            optionList={fontSizes}
-                            getOptionLabel={(option: string) => option}
-                            placeholder="Choose size"
                         />
                     </Grid>
 
@@ -137,7 +129,8 @@ const Sym_install_header_customization_toolbar_segment = () => {
                         </Stack>
                     </Grid>
                 </Grid>
-            </Box>
+            </ActionContainer>
+            {/* </Box> */}
         </FormProvider>
     );
 };

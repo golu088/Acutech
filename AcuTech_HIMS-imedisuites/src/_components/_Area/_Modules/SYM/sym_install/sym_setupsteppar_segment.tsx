@@ -20,13 +20,10 @@ const Sym_setupsteppar_segment = ({ activeStep }: Iprops) => {
       <Stack sx={{ flexDirection: "row", justifyContent: "flex-end" }}>
         <Stepper sx={{ width: '100%' }}>
           <Step
-            // indicator={
-            //   <StepIndicator variant="soft" color="success">
-            //     <Check />
-            completed={activeStep > 0}
+            completed={activeStep >= 1}
             indicator={
-              <StepIndicator color={activeStep > 0 ? "success" : "primary"}>
-                {activeStep > 0 ? <Check /> : "1"}
+              <StepIndicator color={activeStep > 0 ? "success" : "success"}>
+                {activeStep >= 1 ? <Check /> : "1"}
               </StepIndicator>
             }
           >
@@ -37,27 +34,26 @@ const Sym_setupsteppar_segment = ({ activeStep }: Iprops) => {
 
           </Step>
           <Step
-            // indicator={<StepIndicator variant="soft" color="primary">2
-            completed={activeStep > 1}
+            completed={activeStep >= 2}
             indicator={
-              <StepIndicator color={activeStep === 1 ? "primary" : "neutral"}>
-                {activeStep > 1 ? <Check /> : "2"}
+              <StepIndicator color={activeStep === 1 ? "success" : "success"}>
+                {activeStep >= 2 ? <Check /> : "2"}
               </StepIndicator>}>
             <Stack spacing={0.5}>
-              <Typography color="primary"> Organization</Typography>
-              <Typography level="body-sm" color="primary"> Setup Organization </Typography>
+              <Typography color={activeStep >= 1 ? "success" : "primary"}> Organization</Typography>
+              <Typography level="body-sm" color={activeStep >= 1 ? "success" : "primary"}> Setup Organization </Typography>
             </Stack>
           </Step>
-          <Step indicator={
-            <StepIndicator color={activeStep === 2 ? "primary" : "neutral"}>
-              3
-              {/* indicator={<StepIndicator variant="soft" color="neutral">3 */}
+          <Step
+            completed={activeStep >= 3}
+            indicator={
+              <StepIndicator color={activeStep === 2 ? "success" : "success"}>
+                {activeStep >= 3 ? <Check /> : "3"}
 
-
-            </StepIndicator>}>
+              </StepIndicator>}>
             <Stack spacing={0.5}>
-              <Typography > Location</Typography>
-              <Typography level="body-sm"> Setup Location </Typography>
+              <Typography color={activeStep >= 2 ? "success" : "primary"}> Location</Typography>
+              <Typography level="body-sm" color={activeStep >= 2 ? "success" : "primary"}> Setup Location </Typography>
             </Stack>
           </Step>
         </Stepper>

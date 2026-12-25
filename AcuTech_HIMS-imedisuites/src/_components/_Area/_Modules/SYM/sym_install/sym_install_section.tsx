@@ -2,8 +2,8 @@
 import * as React from "react";
 import { Stack } from "@mui/joy";
 import Sym_setupsteppar_segment from "@acutech_modules/SYM/sym_install/sym_setupsteppar_segment";
-import Sym_install_company_setup_segment from "@acutech_modules/SYM/sym_install/sym_install_company_setup_segment";
-import Sym_install_org_setup_segment from "@acutech_modules/SYM/sym_install/sym_install_org_setup_segment";
+import Sym_install_company_setup_segment, { ISymInstallationRef } from "@acutech_modules/SYM/sym_install/sym_install_company_setup_segment";
+import Sym_install_org_setup_segment, { ISymorgRef } from "@acutech_modules/SYM/sym_install/sym_install_org_setup_segment";
 import Sym_install_location_setup_segment from "@acutech_modules/SYM/sym_install/sym_install_location_setup_segment";
 import Sym_install_navigators from "@acutech_modules/SYM/sym_install/sym_install_navigators";
 import NavigatorContainer from "@acutech_CONTAINTER/NavigatorContainer";
@@ -19,15 +19,23 @@ import type {
 import { GetUserFormRuleEP } from "@acutech_WEP_GLOBAL/SYM/SYM_FormsRulesWEB/SYM_FormsRulesWEB";
 import { useQuery } from "@tanstack/react-query";
 import type {
+    ISymInstallationColumns,
+    ISymInstallationDetails,
     ISymInstallationFormTabs,
     ISymInstallationTabDetails,
 } from "./Isym_install_form";
 
 
-
-
 const Sym_install_section = () => {
+    const [activeStep, setActiveStep] = React.useState(0);
+    const [installationData, setInstallationData] = React.useState<ISymInstallationDetails>();
+    const [orgData, setOrgData] = React.useState<any>();
+    const installationRef = React.useRef<ISymInstallationRef>(null);
+    const orgRef = React.useRef<ISymorgRef>(null);
 
+    const handleNextStep = () => {
+        setActiveStep((step) => Math.min(step + 1, 2));
+    };
 
 
     const {
@@ -39,11 +47,11 @@ const Sym_install_section = () => {
         isRefetching: isFormRefetching,
         refetch,
     } = useQuery({
-        queryKey: ["SymInstallFormRulesKey"],
+        queryKey: ["sym_install"],
         refetchOnWindowFocus: false,
         queryFn: async () => {
 
-            let res = await GetUserFormRuleEP("sym_install_master");
+            let res = await GetUserFormRuleEP("sym_install");
 
             if (res) {
                 return res.data[0];
@@ -53,47 +61,101 @@ const Sym_install_section = () => {
         },
     });
 
+
     type FormRuleTab = ISegmentTabs & Record<string, unknown>;
+
     const segmentColValues: ISymInstallationFormTabs | undefined =
         React.useMemo(() => {
-            if (!formData || isFormError) return undefined;
+            if (isFormError || !formData || Object.keys(formData).length === 0) {
+                return undefined;
+            }
 
             const segmentValues: ISymInstallationFormTabs = {};
+
             for (const value of Object.values(formData)) {
                 if (!Array.isArray(value)) continue;
+
                 for (const rawTab of value) {
                     const tab = rawTab as FormRuleTab;
                     const tabId = tab.tab_internal_control_id;
+
                     if (!tabId) continue;
-                    const tabKey = tabId as keyof ISymInstallationFormTabs;
-                    const columns = new Map<string, ISegmentColumnValue>();
+
+                    const tabKey =
+                        tabId.toLowerCase() as keyof ISymInstallationFormTabs;
+
+                    const columnMap = new Map<string, ISegmentColumnValue>();
+
                     for (const tabValue of Object.values(tab)) {
                         if (!Array.isArray(tabValue)) continue;
+
                         for (const rawColumn of tabValue) {
                             const column = rawColumn as ISegmentColumnValue;
-                            if (column.column_internal_control_id) {
-                                columns.set(column.column_internal_control_id, column);
+                            const columnId = column.column_internal_control_id;
+
+                            if (columnId) {
+                                columnMap.set(columnId, column);
                             }
                         }
                     }
+
                     segmentValues[tabKey] = {
                         ...tab,
-                        columns: Object.fromEntries(columns),
+                        columns: Object.fromEntries(columnMap) as ISymInstallationColumns,
                     } as ISymInstallationTabDetails;
                 }
             }
+
             return segmentValues;
         }, [formData, isFormError]);
+
+    const handleInstallationSave = async () => {
+        const result = await installationRef.current?.getData();
+        if (!result?.isValidated) return;
+
+        setInstallationData(result.params);
+        console.log("Installation Data:", result.params);
+        setActiveStep(1);
+    };
+
+    const handleorgSave = async () => {
+        const result = await orgRef.current?.getData();
+        if (!result?.isValidated) return;
+
+        setInstallationData(result.params);
+        console.log("Organization Data:", result.params);
+        setActiveStep(2);
+    };
 
     return (
         <React.Fragment>
             <Stack sx={{ flexDirection: "row", gap: "12px" }}>
                 <Stack sx={{ flexDirection: "column", gap: "12px", flex: 1, minWidth: 0 }}>
                     <Sym_install_header_customization_toolbar_segment />
-                    <Sym_setupsteppar_segment />
-                    <Sym_install_company_setup_segment />
-                    <Sym_install_org_setup_segment />
-                    <Sym_install_location_setup_segment />
+                    <Sym_setupsteppar_segment
+                        activeStep={activeStep} />
+
+                    {activeStep === 0 && (
+                        <Sym_install_company_setup_segment
+                            tab_installation={segmentColValues?.tab_installation}
+                            onNext={handleInstallationSave}
+                            segmentRef={installationRef}
+                        />
+                    )}
+                    {activeStep === 1 && (
+                        <Sym_install_org_setup_segment
+                            tab_organization={segmentColValues?.tab_organization}
+                            segmentRef={orgRef}
+                            onNext={handleorgSave}
+
+                        />
+                    )}
+                    {activeStep === 2 && (
+                        <Sym_install_location_setup_segment
+                            tab_location={segmentColValues?.tab_location}
+                            onNext={handleNextStep}
+                        />
+                    )}
                 </Stack>
                 <NavigatorContainer>
 

@@ -152,6 +152,7 @@ const Ims_package_master_form_section = (props: Iprops) => {
 
     setPriceListStatusById(statusMap);
   }, [packageId, packagePrices]);
+
   const segmentColValues: IRegistrationFormTab | undefined = React.useMemo(() => {
     const segmentValues: IRegistrationFormTab = {};
     if (!isFormError && formData && Object.keys(formData).length > 0) {

@@ -22,7 +22,15 @@ import type { ISymInstallationDetails } from "./Isym_install_form";
 
 interface Iprops {
     tab_installation: ISymInstallationTabDetails | undefined;
+    segmentRef: React.RefObject<ISymInstallationRef | null>;
     onNext: () => void;
+}
+
+export interface ISymInstallationRef {
+    getData(): Promise<{
+        isValidated: boolean;
+        params: any;
+    }>;
 }
 
 const initValues: ISymInstallationDetails = {
@@ -51,7 +59,7 @@ const Sym_install_company_setup_segment = (props: Iprops) => {
     const handleLogoSelect = (_data: IAvatarBox) => { };
     const handleAltLogoSelect = (_data: IAvatarBox) => { };
 
-    const { reset } = formMethods;
+    const { reset, handleSubmit, getValues } = formMethods;
 
     React.useEffect(() => {
         if (!columns) return;
@@ -69,6 +77,24 @@ const Sym_install_company_setup_segment = (props: Iprops) => {
             img_company_alternate_logo: null,
         });
     }, [columns, reset]);
+
+    React.useImperativeHandle(props.segmentRef, () => ({
+        getData: async () => {
+            let isValidated = true;
+            let params = getValues();
+
+            await handleSubmit(
+                (validData) => {
+                    params = validData;
+                },
+                () => {
+                    isValidated = false;
+                }
+            )();
+
+            return { isValidated, params };
+        },
+    }), [getValues, handleSubmit]);
 
     const fieldValidations = React.useCallback(
         (flag: IValidationFlag) => {
@@ -134,7 +160,7 @@ const Sym_install_company_setup_segment = (props: Iprops) => {
                         <Grid xs={12} sm={12} md={12}>
                             <InputRF
                                 name="txt_company_name"
-                                label={columns?.txt_company_name?.column_display_name_1 ?? "Company Name"}
+                                label={columns?.txt_company_name?.column_display_name_1}
                                 isRequired={columns?.txt_company_name?.column_not_null}
                                 title={columns?.txt_company_name?.column_tool_tip ?? undefined}
                                 rules={fieldValidations("TXT_COMPANY_NAME")}
@@ -218,4 +244,4 @@ const Sym_install_company_setup_segment = (props: Iprops) => {
         </FormProvider >
     );
 }
-export default Sym_install_company_setup_segment;
+export default Sym_install_company_setup_segment;  

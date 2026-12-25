@@ -36,23 +36,23 @@ export interface ISymInstallationColumns {
   txt_remarks?: ISegmentColumnValue;
   swt_status_org?: ISegmentColumnValue;
   txt_org_remarks?: ISegmentColumnValue;
-  txt_country_code: ISegmentColumnValue;
-  txt_area_code: ISegmentColumnValue;
-  txt_time_zone: ISegmentColumnValue;
-  txt_report_footer_content: ISegmentColumnValue;
-  txt_pathology_footer: ISegmentColumnValue;
-  txt_x_ray_footer: ISegmentColumnValue;
-  txt_ultra_sound_footer: ISegmentColumnValue;
-  txt_echo_footer: ISegmentColumnValue;
-  txt_ct_scan_footer: ISegmentColumnValue;
-  txt_mri_footer: ISegmentColumnValue;
-  txt_discharge_footer: ISegmentColumnValue;
-  txt_service_area_no: ISegmentColumnValue;
-  txt_description: ISegmentColumnValue;
-  ddl_type: ISegmentColumnValue;
-  text_HRF_id: ISegmentColumnValue;
-  txt_print_org_code: ISegmentColumnValue;
-  txt_part_code: ISegmentColumnValue;
+  txt_country_code?: ISegmentColumnValue;
+  txt_area_code?: ISegmentColumnValue;
+  txt_time_zone?: ISegmentColumnValue;
+  txt_report_footer_content?: ISegmentColumnValue;
+  txt_pathology_footer?: ISegmentColumnValue;
+  txt_x_ray_footer?: ISegmentColumnValue;
+  txt_ultra_sound_footer?: ISegmentColumnValue;
+  txt_echo_footer?: ISegmentColumnValue;
+  txt_ct_scan_footer?: ISegmentColumnValue;
+  txt_mri_footer?: ISegmentColumnValue;
+  txt_discharge_footer?: ISegmentColumnValue;
+  txt_service_area_no?: ISegmentColumnValue;
+  txt_description?: ISegmentColumnValue;
+  ddl_type?: ISegmentColumnValue;
+  txt_HRF_id?: ISegmentColumnValue;
+  txt_print_org_code?: ISegmentColumnValue;
+  txt_part_code?: ISegmentColumnValue;
 
 }
 
@@ -109,12 +109,10 @@ export interface ISymOrgDetails {
   swt_status_org: boolean;
   txt_description: string;
   ddl_type: string;
-  text_HRF_id: string;
+  txt_HRF_id: string;
   txt_print_org_code: string;
   txt_part_code: string;
 }
-
-
 
 
 export type ISymInstallationTabDetails = ISegmentTabs & {

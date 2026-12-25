@@ -2,9 +2,7 @@
 import * as React from "react";
 import { FormProvider } from "react-hook-form";
 
-// import { LayoutSet1 } from "@acutech_components/LayoutSet1";
-// import { InputRF } from "@acutech_components/InputRF";
-// import { containerSpacing2CSS } from "@acutech_appearance/spacingCSS";
+
 import { useForm } from "react-hook-form";
 import InputRF from "@acutech_lib/InputRF";
 import { Grid } from "@mui/joy";
@@ -23,8 +21,20 @@ import * as allVs from "@acutech_utils/validationSchema";
 import type { ISegmentColumnValue } from "@acutech_WEP_GLOBAL/SYM/SYM_FormsRulesWEB/ISYM_FormsRulesWEB";
 
 
+
+
 interface Iprops {
     tab_organization: ISymInstallationTabDetails | undefined;
+    onNext: () => void;
+    segmentRef: React.RefObject<ISymorgRef | null>;
+}
+
+
+export interface ISymorgRef {
+    getData(): Promise<{
+        isValidated: boolean;
+        params: any;
+    }>;
 }
 
 type IValidationFlag =
@@ -49,7 +59,7 @@ const initValues: ISymOrgDetails = {
     swt_status_org: true,
     txt_description: " ",
     ddl_type: " ",
-    text_HRF_id: " ",
+    txt_HRF_id: " ",
     txt_print_org_code: " ",
     txt_part_code: " ",
 
@@ -60,7 +70,7 @@ const Sym_install_org_setup_segment = (props: Iprops) => {
     const formMethods = useForm<ISymOrgDetails>({
         defaultValues: initValues,
     });
-    const { reset } = formMethods;
+    const { reset, getValues, handleSubmit } = formMethods;
 
     React.useEffect(() => {
         reset({
@@ -68,6 +78,23 @@ const Sym_install_org_setup_segment = (props: Iprops) => {
         });
     }, [reset]);
 
+    React.useImperativeHandle(props.segmentRef, () => ({
+        getData: async () => {
+            let isValidated = true;
+            let params = getValues();
+
+            await handleSubmit(
+                (validData) => {
+                    params = validData;
+                },
+                () => {
+                    isValidated = false;
+                }
+            )();
+
+            return { isValidated, params };
+        },
+    }), [getValues, handleSubmit]);
 
     const fieldValidations = React.useCallback(
         (flag: IValidationFlag) => {
@@ -167,15 +194,15 @@ const Sym_install_org_setup_segment = (props: Iprops) => {
                         }
                         : defaultReturn;
                 case "TEXT_HRF_ID":
-                    return columns?.text_HRF_id?.column_visibility &&
-                        columns?.text_HRF_id?.column_validation_schema_name
+                    return columns?.txt_HRF_id?.column_visibility &&
+                        columns?.txt_HRF_id?.column_validation_schema_name
                         ? {
                             ...allVs[
-                                columns?.text_HRF_id
+                                columns?.txt_HRF_id
                                     ?.column_validation_schema_name as "vsTextFielderequired"
                             ](
-                                columns?.text_HRF_id?.column_display_name_1,
-                                columns?.text_HRF_id?.column_not_null
+                                columns?.txt_HRF_id?.column_display_name_1,
+                                columns?.txt_HRF_id?.column_not_null
                             ),
                         }
                         : defaultReturn;
@@ -224,14 +251,13 @@ const Sym_install_org_setup_segment = (props: Iprops) => {
                         <InputRF name="txt_org_code"
                             label={columns?.txt_org_code?.column_display_name_1 ?? "Organization Code"}
                             isRequired={columns?.txt_org_code?.column_not_null}
-                            title={columns?.txt_org_code?.column_tool_tip ?? undefined}
                             rules={fieldValidations("TXT_ORG_CODE")}
                             transformType={columns?.txt_org_code?.text_transformation} />
                     </Grid>
                     <Grid xs={12} sm={4} md={3}>
                         <AutoCompleteRF name="txt_org_name"
                             label={columns?.txt_org_name?.column_display_name_1 ?? "Organization Name"}
-                            isRequired={columns?.txt_org_name?.column_not_null}
+                            isRequired={columns?.txt_org_name?.column_not_null ?? false}
                             title={columns?.txt_org_name?.column_tool_tip ?? undefined}
                             rules={fieldValidations("TXT_ORG_NAME")}
                             transformType={columns?.txt_org_name?.text_transformation} />
@@ -286,7 +312,7 @@ const Sym_install_org_setup_segment = (props: Iprops) => {
                     <Grid xs={12} sm={4} md={3}>
                         <SelectRF name="ddl_type"
                             label={columns?.ddl_type?.column_display_name_1 ?? "Type"}
-                            isRequired={columns?.ddl_type?.column_not_null}
+                            isRequired={columns?.ddl_type?.column_not_null ?? false}
                             title={columns?.ddl_type?.column_tool_tip ?? undefined}
                             rules={fieldValidations("DDL_TYPE")}
                             transformType={columns?.ddl_type?.text_transformation}
@@ -294,11 +320,11 @@ const Sym_install_org_setup_segment = (props: Iprops) => {
                     </Grid>
                     <Grid xs={12} sm={4} md={3}>
                         <InputRF name="text_HRF_id"
-                            label={columns?.text_HRF_id?.column_display_name_1 ?? "HRF ID"}
-                            isRequired={columns?.text_HRF_id?.column_not_null}
-                            title={columns?.text_HRF_id?.column_tool_tip ?? undefined}
+                            label={columns?.txt_HRF_id?.column_display_name_1 ?? "HRF ID"}
+                            isRequired={columns?.txt_HRF_id?.column_not_null}
+                            title={columns?.txt_HRF_id?.column_tool_tip ?? undefined}
                             rules={fieldValidations("TEXT_HRF_ID")}
-                            transformType={columns?.text_HRF_id?.text_transformation}
+                            transformType={columns?.txt_HRF_id?.text_transformation}
                         />
                     </Grid>
                     <Grid xs={12} sm={4} md={3}>
@@ -319,6 +345,18 @@ const Sym_install_org_setup_segment = (props: Iprops) => {
                             transformType={columns?.txt_part_code?.text_transformation}
                         />
                     </Grid>
+                    <ButtonContainer
+                        P_label={""}
+                        P_ButtonSet={{
+                            isSaveVisible: true,
+                            isSaveLoading: false,
+                        }}
+                        handleOnSubheaderButtonClick={(flag) => {
+                            if (flag === "SAVE") {
+                                props.onNext();
+                            }
+                        }}
+                    />
                 </Grid>
             </LayoutSet1>
         </FormProvider >
